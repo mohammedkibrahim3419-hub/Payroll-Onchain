@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Payroll Onchain</title><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script><style>:root{--bg:#F5F0E8;--ink:#0D0D0D;--red:#E63946;--green:#2DC653;--orange:#FF6B35;--blue:#0066FF;--card:#fff;--border:#0D0D0D;--muted:#888}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:"DM Mono",monospace;min-height:100vh;position:relative}body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.08) 1px,transparent 1px);background-size:20px 20px;pointer-events:none;z-index:0}header{position:relative;z-index:10;background:var(--ink);color:#fff;padding:0 24px;display:flex;justify-content:space-between;align-items:stretch;border-bottom:3px solid var(--ink)}.logo-block{padding:16px 0;border-right:2px solid rgba(255,255,255,.1);padding-right:24px;margin-right:24px}.logo{font-family:"Bebas Neue",sans-serif;font-size:28px;letter-spacing:2px;line-height:1}.logo-sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-top:2px}.header-right{display:flex;align-items:center;gap:16px;margin-left:auto}#walletChip{display:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 14px;font-size:11px;letter-spacing:1px}#walletChip.connected{display:block;color:var(--green)}#connectBtn{background:var(--orange);color:#fff;border:none;padding:10px 20px;font-family:"Bebas Neue",sans-serif;font-size:16px;letter-spacing:2px;cursor:pointer;transition:all .15s}#connectBtn:hover{background:var(--red)}.stats-bar{position:relative;z-index:10;background:var(--ink);color:#fff;display:flex;border-bottom:3px solid var(--ink);overflow-x:auto}.stat{flex:1;min-width:120px;padding:12px 20px;border-right:1px solid rgba(255,255,255,.1);text-align:center}.stat:last-child{border-right:none}.stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}.stat-value{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:1px}.stat-value.orange{color:var(--orange)}.stat-value.green{color:var(--green)}.hero{position:relative;z-index:10;padding:48px 24px 32px;border-bottom:2px solid var(--ink);overflow:hidden}.hero-bg{position:absolute;right:-20px;top:-20px;font-family:"Bebas Neue",sans-serif;font-size:180px;color:rgba(0,0,0,.04);line-height:1;pointer-events:none;letter-spacing:-5px}.hero h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(48px,10vw,96px);line-height:.9;letter-spacing:2px;margin-bottom:16px}.hero h1 .accent{color:var(--orange)}.hero p{font-size:12px;color:var(--muted);letter-spacing:1px;max-width:400px;line-height:1.6}.contract-pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:6px 14px;font-size:10px;letter-spacing:1px;margin-top:16px}.dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}.main{position:relative;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:2px solid var(--ink)}.panel{border:2px solid var(--ink);border-top:none;border-right:none}.panel:first-child{border-left:none}.panel:last-child{border-right:none}.panel-header{background:var(--ink);color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}.panel-title{font-family:"Bebas Neue",sans-serif;font-size:18px;letter-spacing:2px}.panel-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px}.tag-orange{background:var(--orange);color:#fff}.tag-green{background:var(--green);color:#000}.panel-body{padding:20px}.field{margin-bottom:14px}label{display:block;font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}input,select{width:100%;background:var(--bg);border:2px solid var(--ink);color:var(--ink);padding:10px 12px;font-family:"DM Mono",monospace;font-size:12px;outline:none;transition:border-color .15s}input:focus,select:focus{border-color:var(--orange)}.btn{width:100%;padding:13px;font-family:"Bebas Neue",sans-serif;font-size:18px;letter-spacing:3px;cursor:pointer;border:2px solid var(--ink);transition:all .15s;margin-top:6px;display:block}.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}.btn:active{transform:translate(0,0);box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}.btn-orange{background:var(--orange);color:#fff;border-color:var(--orange)}.btn-green{background:var(--green);color:#000;border-color:var(--green)}.btn-outline{background:transparent;color:var(--ink)}.employee-list{position:relative;z-index:10;border-bottom:2px solid var(--ink)}.list-header{background:var(--ink);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}.list-title{font-family:"Bebas Neue",sans-serif;font-size:18px;letter-spacing:2px}.employee-row{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12px;transition:background .15s}.employee-row:hover{background:rgba(0,0,0,.02)}.emp-addr{font-size:11px;color:var(--muted)}.emp-salary{font-family:"Bebas Neue",sans-serif;font-size:18px;color:var(--orange)}.emp-paid{font-size:10px;color:var(--green);letter-spacing:1px}.pay-btn{background:var(--ink);color:#fff;border:none;padding:6px 14px;font-family:"Bebas Neue",sans-serif;font-size:13px;letter-spacing:1px;cursor:pointer;transition:background .15s}.pay-btn:hover{background:var(--green);color:#000}.empty-state{padding:32px 20px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);z-index:100;background:var(--ink);color:#fff;padding:14px 24px;font-size:12px;letter-spacing:1px;max-width:calc(100vw - 32px);text-align:center;transition:transform .3s ease;border-left:4px solid var(--orange)}#toast.show{transform:translateX(-50%) translateY(0)}#toast.success{border-left-color:var(--green)}#toast.error{border-left-color:var(--red)}#toast.pending{border-left-color:var(--orange)}.tx-link{color:#6699FF;text-decoration:none;word-break:break-all}.divider{height:1px;background:rgba(0,0,0,.1);margin:12px 0}.pay-all-bar{position:relative;z-index:10;padding:16px 20px;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:12px;align-items:center}.pay-all-bar .btn{width:auto;flex:1;margin-top:0;padding:10px 20px;font-size:16px}@media(max-width:640px){.main{grid-template-columns:1fr}.panel{border-left:none;border-right:none;border-top:2px solid var(--ink)}.panel:first-child{border-top:none}}</style></head><script>
+const CONTRACT="0xf6258A418E4b41c843C74830224Ac929676481f1";
+const ABI=[{"inputs":[],"stateMutability":"payable","type":"constructor"},{"inputs":[{"internalType":"address payable","name":"wallet","type":"address"},{"internalType":"uint256","name":"salary","type":"uint256"}],"name":"addEmployee","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"}],"name":"removeEmployee","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"}],"name":"payEmployee","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"payAll","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"deposit","outputs":[],"stateMutability":"payable","type":"function"},{"inputs":[{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"getBalance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"employeeCount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"employees","outputs":[{"internalType":"address payable","name":"wallet","type":"address"},{"internalType":"uint256","name":"salary","type":"uint256"},{"internalType":"uint256","name":"totalPaid","type":"uint256"},{"internalType":"bool","name":"active","type":"bool"}],"stateMutability":"view","type":"function"}];
+let provider,signer,contract,toastTimer;
+function showToast(type,msg,txHash){
+  const t=document.getElementById("toast");
+  t.className=type;
+  t.innerHTML=txHash?msg+" <a class='tx-link' href='https://testnet.arcscan.app/tx/"+txHash+"' target='_blank'>[view]</a>":msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  if(type!=="pending")toastTimer=setTimeout(()=>t.classList.remove("show"),5000);
+}
+async function connectWallet(){
+  try{
+    if(!window.ethereum)return showToast("error","No wallet found.");
+    await window.ethereum.request({method:"eth_requestAccounts"});
+    provider=new ethers.BrowserProvider(window.ethereum);
+    signer=await provider.getSigner();
+    contract=new ethers.Contract(CONTRACT,ABI,signer);
+    const addr=await signer.getAddress();
+    document.getElementById("connectBtn").textContent="CONNECTED";
+    document.getElementById("connectBtn").style.background="#2DC653";
+    const chip=document.getElementById("walletChip");
+    chip.textContent=addr.slice(0,6)+"..."+addr.slice(-4);
+    chip.className="connected";
+    await refreshStats();
+    await loadEmployees();
+    showToast("success","Wallet connected!");
+  }catch(e){showToast("error",e.message.slice(0,80));}
+}
+async function refreshStats(){
+  try{
+    const bal=await contract.getBalance();
+    const count=await contract.employeeCount();
+    document.getElementById("statBalance").textContent=parseFloat(ethers.formatUnits(bal,6)).toFixed(2)+" USDC";
+    document.getElementById("statEmployees").textContent=count.toString();
+    let total=0n;
+    for(let i=0;i<parseInt(count);i++){const emp=await contract.employees(i);if(emp.active)total+=emp.salary;}
+    document.getElementById("statPayroll").textContent=parseFloat(ethers.formatUnits(total,6)).toFixed(2)+" USDC";
+  }catch(e){}
+}
+async function loadEmployees(){
+  try{
+    const count=await contract.employeeCount();
+    const list=document.getElementById("employeeList");
+    const n=parseInt(count);
+    if(n===0){list.innerHTML="<div class='empty-state'>NO EMPLOYEES YET</div>";document.getElementById("rosterCount").textContent="0 ACTIVE";return;}
+    let rows="";let active=0;
+    for(let i=0;i<n;i++){
+      const emp=await contract.employees(i);
+      if(!emp.active)continue;
+      active++;
+      const salary=parseFloat(ethers.formatUnits(emp.salary,6)).toFixed(2);
+      const paid=parseFloat(ethers.formatUnits(emp.totalPaid,6)).toFixed(2);
+      rows+="<div class='employee-row'><div><div>#"+i+"</div><div class='emp-addr'>"+emp.wallet.slice(0,8)+"..."+emp.wallet.slice(-6)+"</div></div><div><div class='emp-salary'>"+salary+" USDC</div><div class='emp-paid'>PAID: "+paid+"</div></div><button class='pay-btn' onclick='payEmployee("+i+")'>PAY</button><button class='pay-btn' style='background:var(--red)' onclick='removeEmployee("+i+")'>&#x2715;</button></div>";
+    }
+    list.innerHTML=rows||"<div class='empty-state'>NO ACTIVE EMPLOYEES</div>";
+    document.getElementById("rosterCount").textContent=active+" ACTIVE";
+  }catch(e){console.error(e);}
+}
+async function addEmployee(){
+  if(!signer)return showToast("error","Connect wallet first");
+  const addr=document.getElementById("empAddr").value.trim();
+  const salary=document.getElementById("empSalary").value;
+  if(!addr||!salary)return showToast("error","Fill all fields");
+  try{showToast("pending","Adding employee...");const tx=await contract.addEmployee(addr,ethers.parseUnits(salary,6));const r=await tx.wait();document.getElementById("empAddr").value="";document.getElementById("empSalary").value="";await refreshStats();await loadEmployees();showToast("success","Employee added!",r.hash);}catch(e){showToast("error",e.message.slice(0,80));}
+}
+async function payEmployee(id){
+  if(!signer)return showToast("error","Connect wallet first");
+  try{showToast("pending","Paying #"+id+"...");const tx=await contract.payEmployee(id);const r=await tx.wait();await refreshStats();await loadEmployees();showToast("success","Employee #"+id+" paid!",r.hash);}catch(e){showToast("error",e.message.slice(0,80));}
+}
+async function payAll(){
+  if(!signer)return showToast("error","Connect wallet first");
+  try{showToast("pending","Running payroll...");const tx=await contract.payAll();const r=await tx.wait();await refreshStats();await loadEmployees();showToast("success","All employees paid!",r.hash);}catch(e){showToast("error",e.message.slice(0,80));}
+}
+async function removeEmployee(id){
+  if(!signer)return showToast("error","Connect wallet first");
+  try{showToast("pending","Removing #"+id+"...");const tx=await contract.removeEmployee(id);const r=await tx.wait();await refreshStats();await loadEmployees();showToast("success","Removed #"+id,r.hash);}catch(e){showToast("error",e.message.slice(0,80));}
+}
+async function deposit(){
+  if(!signer)return showToast("error","Connect wallet first");
+  const amt=document.getElementById("depositAmt").value;
+  if(!amt)return showToast("error","Enter amount");
+  try{showToast("pending","Depositing...");const tx=await contract.deposit({value:ethers.parseUnits(amt,6)});const r=await tx.wait();document.getElementById("depositAmt").value="";await refreshStats();showToast("success",amt+" USDC deposited!",r.hash);}catch(e){showToast("error",e.message.slice(0,80));}
+}
+async function withdraw(){
+  if(!signer)return showToast("error","Connect wallet first");
+  const amt=document.getElementById("withdrawAmt").value;
+  if(!amt)return showToast("error","Enter amount");
+  try{showToast("pending","Withdrawing...");const tx=await contract.withdraw(ethers.parseUnits(amt,6));const r=await tx.wait();document.getElementById("withdrawAmt").value="";await refreshStats();showToast("success",amt+" USDC withdrawn!",r.hash);}catch(e){showToast("error",e.message.slice(0,80));}
+}
+</script></body></html>
